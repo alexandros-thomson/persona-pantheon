@@ -1,0 +1,30 @@
+name: Export Persona Pantheon Data
+
+on:
+  schedule:
+    # Run daily at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  export-data:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Export Personas
+        run: |
+          curl -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/export-personas" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json"
+      
+      - name: Export Persona Changes
+        run: |
+          curl -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/export-persona-changes" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json"
+      
+      - name: Export Assets Catalog
+        run: |
+          curl -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/export-assets-catalog" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json"
